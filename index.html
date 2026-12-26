@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Prajwal & Apeksha — Engagement Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Coastal Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    @font-face {
+      font-family: "Against";
+      src: url("./against-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --parchment: #f6f1e4;
+      --sage-mist: #e3e8dc;
+      --forest: #233329;
+      --forest-soft: #43574a;
+      --marigold: #c98643;
+      --zari: #c29b57;
+      --zari-deep: #8c6a32;
+      --muted: #616d62;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--parchment);
+      color: var(--forest);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--parchment);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-script {
+      font-family: "Against", "Cormorant Garamond", serif;
+      font-size: clamp(2.8rem, 8.5vw, 4.25rem);
+      line-height: 1.06;
+    }
+
+    .font-display {
+      font-family: "Cinzel", "Cormorant Garamond", serif;
+    }
+
+    .font-editorial {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    #hero-tagline {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.15rem, 3.8vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.2;
+      max-width: 40ch;
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+
+    /* Fixed Scroll-Driven Watercolor Background Stack */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #dce8e0 0%, #f4eedf 52%, #e8dec5 100%);
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: -6%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.06) translate3d(0, 0, 0);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .bg-layer.is-active {
+      opacity: 1;
+    }
+
+    /* Soft sunlit watercolor wash over background images so dark green ink stays crisp */
+    .bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(246, 241, 228, 0.72) 0%, rgba(246, 241, 228, 0.45) 45%, rgba(242, 234, 215, 0.80) 100%),
+        radial-gradient(circle at 50% 35%, rgba(255, 252, 242, 0.15) 0%, rgba(232, 224, 204, 0.48) 100%);
+    }
+
+    /* Subtle drifting jasmine (mallige) petals canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Hand-crafted Parchment Cards */
+    .ghibli-card {
+      background: rgba(250, 246, 236, 0.82);
+      border: 1px solid rgba(67, 87, 74, 0.22);
+      box-shadow:
+        0 18px 44px -24px rgba(35, 51, 41, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-zari {
+      background: linear-gradient(135deg, #2d4235 0%, #233329 100%);
+      color: #f6f1e4;
+      box-shadow: 0 10px 24px -10px rgba(35, 51, 41, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.22s ease;
+    }
+    .btn-zari:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 14px 28px -10px rgba(35, 51, 41, 0.55);
+    }
+    .btn-zari:active {
+      transform: scale(0.98);
+    }
+
+    .btn-paper {
+      background: rgba(255, 252, 244, 0.72);
+      color: var(--forest);
+      border: 1px solid rgba(67, 87, 74, 0.28);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+    }
+    .btn-paper:hover {
+      border-color: var(--zari);
+      background: rgba(255, 252, 244, 0.95);
+    }
+    .btn-paper:active {
+      transform: scale(0.98);
+    }
+
+    /* Entry Gate */
+    #entry-gate {
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+    }
+    #entry-gate.is-open {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .open-seal-btn {
+      width: 6.75rem;
+      height: 6.75rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(194, 155, 87, 0.75);
+      background: radial-gradient(circle at 40% 35%, rgba(255, 250, 236, 0.96), rgba(235, 224, 198, 0.92));
+      box-shadow:
+        0 0 0 8px rgba(194, 155, 87, 0.14),
+        0 18px 36px -14px rgba(35, 51, 41, 0.32);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+    .open-seal-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--zari-deep);
+      box-shadow:
+        0 0 0 12px rgba(194, 155, 87, 0.2),
+        0 22px 40px -12px rgba(35, 51, 41, 0.38);
+    }
+
+    /* Scroll Text & Section Reveal */
+    .anim-text {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .anim-text.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Audio Waveform */
+    .wave-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: var(--forest);
+      transition: height 0.2s ease;
+    }
+    .is-playing .wave-bar:nth-child(1) { animation: wave 0.95s ease-in-out infinite; }
+    .is-playing .wave-bar:nth-child(2) { animation: wave 0.95s ease-in-out 0.2s infinite; }
+    .is-playing .wave-bar:nth-child(3) { animation: wave 0.95s ease-in-out 0.4s infinite; }
+    .is-playing .wave-bar:nth-child(4) { animation: wave 0.95s ease-in-out 0.15s infinite; }
+
+    @keyframes wave {
+      0%, 100% { height: 5px; }
+      50% { height: 14px; }
+    }
+
+    /* Scratch Foil */
+    #scratch-canvas {
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.75s ease;
+    }
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+    #scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#c29b57]/25 selection:text-[#233329]">
+  <!-- Scroll-Driven Watercolor Background Stack -->
+  <div id="bg-stage" aria-hidden="true"></div>
+
+  <!-- Drifting Jasmine Petals -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Controls: Audio Toggle + Quick Share -->
+  <div id="top-controls" class="fixed top-4 right-4 z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-500">
+    <button
+      id="top-whatsapp-share"
+      aria-label="Share on WhatsApp"
+      class="flex items-center gap-1.5 rounded-full border border-[#43574a]/25 bg-[#faf6ec]/88 px-3 py-2 text-[10px] font-medium tracking-[0.2em] text-[#233329] uppercase backdrop-blur-md transition hover:border-[#c29b57]"
+    >
+      Share
+    </button>
+    <button
+      id="audio-toggle"
+      aria-label="Toggle ambient music"
+      class="flex items-center gap-2 rounded-full border border-[#43574a]/25 bg-[#faf6ec]/90 px-3.5 py-2 backdrop-blur-md transition hover:border-[#c29b57]"
+    >
+      <div id="wave-icon" class="flex h-4 items-center gap-[3px]">
+        <span class="wave-bar h-[5px]"></span>
+        <span class="wave-bar h-[9px]"></span>
+        <span class="wave-bar h-[6px]"></span>
+        <span class="wave-bar h-[8px]"></span>
+      </div>
+      <span id="audio-label" class="text-[10px] font-medium tracking-[0.2em] text-[#233329] uppercase">On</span>
+    </button>
+  </div>
+
+  <!-- TAP-TO-OPEN ENTRY SCREEN -->
+  <div
+    id="entry-gate"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-12 text-center"
+    style="background: linear-gradient(180deg, rgba(226, 238, 229, 0.72) 0%, rgba(246, 241, 228, 0.56) 55%, rgba(235, 225, 200, 0.82) 100%), url('./Rings.png') center / cover no-repeat;"
+  >
+    <div class="flex flex-col items-center pt-4">
+      <span class="h-14 w-[1px] bg-[#8c6a32]/50"></span>
+      <p class="mt-5 text-[11px] font-medium tracking-[0.36em] text-[#8c6a32] uppercase">
+        The Engagement Of
+      </p>
+      <h1 id="gate-names" class="font-script mt-3 text-[#233329]">
+        Prajwal & Apeksha
+      </h1>
+      <p id="gate-date" class="font-editorial tabular-nums mt-2 text-xl tracking-[0.26em] text-[#43574a]">
+        21.02.2027
+      </p>
+    </div>
+
+    <div class="flex flex-col items-center">
+      <button id="open-invite-btn" class="open-seal-btn flex items-center justify-center" aria-label="Open invitation">
+        <span class="text-[11px] font-semibold tracking-[0.28em] text-[#233329] uppercase pl-[0.28em]">Open</span>
+      </button>
+      <p class="mt-6 text-[10px] tracking-[0.32em] text-[#616d62] uppercase">
+        Step Inside · Sound On
+      </p>
+    </div>
+
+    <div class="pb-2">
+      <p id="gate-location" class="text-[11px] tracking-[0.34em] text-[#616d62] uppercase">
+        Mangalore · Karnataka
+      </p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#c29b57]/50 bg-[#233329] px-5 py-2.5 text-xs tracking-wide text-[#f6f1e4] shadow-xl transition-all duration-300 opacity-0 pointer-events-none"
+  ></div>
+
+  <!-- SCROLLING STORY SECTIONS -->
+  <main class="relative z-10 mx-auto flex w-full max-w-md flex-col items-center px-5 pb-20 sm:max-w-lg">
+    <!-- Section 0: Hero -->
+    <section data-bg-index="0" class="bg-trigger flex min-h-[84vh] w-full flex-col items-center justify-center py-16 text-center">
+      <p class="anim-text text-[10px] font-semibold tracking-[0.36em] text-[#8c6a32] uppercase" style="--delay: 0ms;">
+        Save The Date
+      </p>
+      <h2 id="hero-names" class="anim-text font-script mt-3 text-[#233329]" style="--delay: 120ms;">
+        Prajwal & Apeksha
+      </h2>
+      <div class="anim-text mx-auto my-5 h-[1px] w-24 bg-[#c29b57]/70" style="--delay: 220ms;"></div>
+      <p id="hero-tagline" class="anim-text italic text-[#38493e]" style="--delay: 300ms;">
+        Every story has a turning point, from first conversations to two rings.
+      </p>
+      <a href="#blessing" class="anim-text mt-10 text-[10px] font-medium tracking-[0.35em] text-[#8c6a32] uppercase" style="--delay: 380ms;">
+        Scroll to Explore ↓
+      </a>
+    </section>
+
+    <!-- Section 1: Blessing & Gold Foil Scratch-to-Reveal -->
+    <section id="blessing" data-bg-index="1" class="bg-trigger w-full py-10 text-center">
+      <div class="ghibli-card rounded-[2rem] p-6 sm:p-8">
+        <p class="anim-text text-[10px] font-semibold tracking-[0.34em] text-[#8c6a32] uppercase">
+          Warmest Wishes
+        </p>
+        <p id="blessings-note" class="anim-text font-editorial mt-3 text-xl italic text-[#233329]" style="--delay: 90ms;">
+          With gratitude and joy, we invite your presence and blessings as we exchange rings.
+        </p>
+
+        <div class="anim-text mt-6" style="--delay: 220ms;">
+          <h3 class="font-display text-lg tracking-[0.16em] text-[#233329] uppercase">Unveil The Date</h3>
+          <p class="mt-1 text-xs text-[#616d62]">Gently brush the gold shimmer to unveil the auspicious date</p>
+
+          <div
+            id="scratch-container"
+            class="relative mt-4 h-36 w-full overflow-hidden rounded-2xl border border-[#c29b57]/45 bg-[#fbf7ec]"
+          >
+            <div class="flex h-full w-full flex-col items-center justify-center px-4">
+              <span class="text-[10px] tracking-[0.3em] text-[#8c6a32] uppercase">Engagement Date</span>
+              <p id="reveal-date" class="font-display tabular-nums mt-1 text-2xl sm:text-3xl text-[#233329]">
+                21.02.2027
+              </p>
+              <p id="reveal-time" class="font-editorial mt-1 text-base italic text-[#43574a]">
+                11:30 AM Onwards
+              </p>
+            </div>
+            <canvas id="scratch-canvas" class="absolute inset-0 h-full w-full"></canvas>
+          </div>
+
+          <button
+            id="reveal-date-btn"
+            class="btn-paper mt-4 rounded-full px-5 py-2 text-[10px] font-medium tracking-[0.25em] uppercase"
+          >
+            Reveal Date
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Venue & Timing -->
+    <section data-bg-index="2" class="bg-trigger w-full py-10 text-center">
+      <div class="ghibli-card rounded-[2rem] p-6 sm:p-8">
+        <p class="anim-text text-[10px] font-semibold tracking-[0.34em] text-[#8c6a32] uppercase">
+          Daytime Celebration
+        </p>
+        <h3 id="ceremony-title" class="anim-text font-display mt-2 text-2xl tracking-[0.1em] text-[#233329]" style="--delay: 90ms;">
+          Engagement & Ring Exchange
+        </h3>
+        <p id="ceremony-time" class="anim-text mt-1 text-xs tracking-[0.22em] text-[#8c6a32] uppercase" style="--delay: 160ms;">
+          21 February 2027 · 11:30 AM Onwards
+        </p>
+        <p id="venue-name" class="anim-text font-editorial mt-4 text-2xl font-medium text-[#233329]" style="--delay: 220ms;">
+          Palemar Garden
+        </p>
+        <p id="venue-address" class="anim-text mt-1 text-xs leading-relaxed text-[#616d62]" style="--delay: 280ms;">
+          Mangalore, Karnataka
+        </p>
+        <p id="dress-code" class="anim-text mt-4 inline-block rounded-full border border-[#c29b57]/45 bg-[#f6f1e4]/90 px-4 py-1.5 text-[10px] tracking-[0.22em] text-[#43574a] uppercase" style="--delay: 320ms;">
+          Attire: Daytime Garden & Festive
+        </p>
+
+        <div class="anim-text mt-6 flex flex-col gap-3" style="--delay: 360ms;">
+          <a
+            id="btn-gcal"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-zari flex w-full items-center justify-center rounded-full py-3.5 text-[11px] font-semibold tracking-[0.24em] uppercase"
+          >
+            Add to Google Calendar
+          </a>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              id="btn-ics"
+              class="btn-paper rounded-full py-3 text-[10px] font-medium tracking-[0.2em] uppercase"
+            >
+              Download .ics
+            </button>
+            <a
+              id="btn-maps"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-paper flex items-center justify-center rounded-full py-3 text-[10px] font-medium tracking-[0.2em] uppercase"
+            >
+              Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Live Countdown -->
+    <section data-bg-index="3" class="bg-trigger w-full py-10 text-center">
+      <div class="ghibli-card rounded-[2rem] p-6 sm:p-8">
+        <p class="anim-text text-[10px] font-semibold tracking-[0.34em] text-[#8c6a32] uppercase">
+          Counting Down
+        </p>
+        <div class="anim-text mt-5 grid grid-cols-4 gap-2.5" style="--delay: 120ms;">
+          <div class="rounded-2xl border border-[#43574a]/18 bg-[#fbf7ec]/90 py-4">
+            <span id="cd-days" class="font-editorial tabular-nums text-3xl text-[#233329]">00</span>
+            <span class="block text-[9px] tracking-[0.22em] text-[#8c6a32] uppercase">Days</span>
+          </div>
+          <div class="rounded-2xl border border-[#43574a]/18 bg-[#fbf7ec]/90 py-4">
+            <span id="cd-hours" class="font-editorial tabular-nums text-3xl text-[#233329]">00</span>
+            <span class="block text-[9px] tracking-[0.22em] text-[#8c6a32] uppercase">Hours</span>
+          </div>
+          <div class="rounded-2xl border border-[#43574a]/18 bg-[#fbf7ec]/90 py-4">
+            <span id="cd-mins" class="font-editorial tabular-nums text-3xl text-[#233329]">00</span>
+            <span class="block text-[9px] tracking-[0.22em] text-[#8c6a32] uppercase">Mins</span>
+          </div>
+          <div class="rounded-2xl border border-[#43574a]/18 bg-[#fbf7ec]/90 py-4">
+            <span id="cd-secs" class="font-editorial tabular-nums text-3xl text-[#233329]">00</span>
+            <span class="block text-[9px] tracking-[0.22em] text-[#8c6a32] uppercase">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Share & Footer -->
+    <section data-bg-index="4" class="bg-trigger w-full py-10 text-center">
+      <div class="ghibli-card rounded-[2rem] p-6 sm:p-8">
+        <p class="anim-text text-[10px] font-semibold tracking-[0.34em] text-[#8c6a32] uppercase">
+          Share Invitation
+        </p>
+        <h3 class="anim-text font-editorial mt-2 text-2xl text-[#233329]" style="--delay: 80ms;">
+          We Can’t Wait to Celebrate With You
+        </h3>
+
+        <div class="anim-text mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" style="--delay: 160ms;">
+          <a
+            id="btn-whatsapp-share"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-zari flex items-center justify-center rounded-full py-3.5 text-[11px] font-semibold tracking-[0.24em] uppercase"
+          >
+            Share on WhatsApp
+          </a>
+          <button
+            id="btn-copy-link"
+            class="btn-paper rounded-full py-3.5 text-[11px] font-semibold tracking-[0.24em] uppercase"
+          >
+            Copy Link
+          </button>
+        </div>
+      </div>
+
+      <footer class="mt-12 text-center">
+         <p id="footer-names" class="font-script text-[#233329]" style="font-size: 2.3rem;">Prajwal & Apeksha</p>
+         <p
+           id="footer-meta"
+           class="mt-14 text-[10.5px] font-regular tracking-[0.28em] text-[#233329] uppercase"
+         >
+          21.02.2027 · Palemar Garden, Mangalore
+         </p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       INVITE_CONFIG — PLUG IN YOUR GHIBLI WATERCOLOR BACKGROUNDS & AUDIO HERE
+       ========================================================================= */
+    const INVITE_CONFIG = {
+      coupleNames: "Prajwal & Apeksha",
+      tagline: "Every story has a turning point, from first conversations to two rings.",
+      displayDate: "21.02.2027",
+      displayTime: "11:30 AM Onwards",
+      locationLabel: "Mangalore · Karnataka",
+      blessingsNote:
+        "With gratitude and joy, we invite your presence and blessings as we exchange rings.",
+
+      ceremonyTitle: "Engagement & Ring Exchange",
+      ceremonyTime: "21 February 2027 · 11:30 AM Onwards",
+      venueName: "Palemar Garden",
+      venueAddress: "Mangalore, Karnataka",
+      dressCode: "Attire: Traditional & Pastel Festive",
+      mapsUrl: "https://maps.app.goo.gl/mKVp5gfDAGwHfrcQA?g_st=aw",
+
+      eventStartISO: "2027-02-21T11:30:00+05:30",
+      eventEndISO: "2027-02-21T14:30:00+05:30",
+      calendarTitle: "Engagement of Prajwal & Apeksha",
+      calendarDetails: "Engagement & ring exchange at Palemar Garden, Mangalore.",
+
+      whatsappSharePrefix:
+        "You're invited to the engagement of Prajwal & Apeksha on 21 February 2027 at 11:30 AM (Palemar Garden, Mangalore):",
+
+      // Optional MP3 (e.g., "./flute-theme.mp3"). Leave blank for gentle pentatonic chime fallback.
+      customAudioUrl: "./suzume.mp3",
+
+      // Replace these with your local Ghibli-style watercolor images (e.g., "./bg-courtyard.jpg")
+      // Leave blank strings "" to use the built-in soft Ghibli watercolor gradients.
+      bgImages: [
+        "./hero.webp",
+        "./unveil.webp",
+        "https://i.pinimg.com/1200x/49/dc/52/49dc52a67cf3586d6b7ce13f11dd5b76.jpg",
+        "./busstop.webp",
+        "./last.webp",
+      ],
+    };
+
+    /* =========================================================================
+       POPULATE CONTENT & LINKS
+       ========================================================================= */
+    function populateInvite() {
+      document.title = `${INVITE_CONFIG.coupleNames} — Engagement Invitation`;
+      ["gate-names", "hero-names", "footer-names"].forEach((id) => {
+        document.getElementById(id).textContent = INVITE_CONFIG.coupleNames;
+      });
+      document.getElementById("gate-date").textContent = INVITE_CONFIG.displayDate;
+      document.getElementById("gate-location").textContent = INVITE_CONFIG.locationLabel;
+      document.getElementById("hero-tagline").textContent = INVITE_CONFIG.tagline;
+      document.getElementById("blessings-note").textContent = INVITE_CONFIG.blessingsNote;
+      document.getElementById("reveal-date").textContent = INVITE_CONFIG.displayDate;
+      document.getElementById("reveal-time").textContent = INVITE_CONFIG.displayTime;
+      document.getElementById("ceremony-title").textContent = INVITE_CONFIG.ceremonyTitle;
+      document.getElementById("ceremony-time").textContent = INVITE_CONFIG.ceremonyTime;
+      document.getElementById("venue-name").textContent = INVITE_CONFIG.venueName;
+      document.getElementById("venue-address").textContent = INVITE_CONFIG.venueAddress;
+      document.getElementById("dress-code").textContent = INVITE_CONFIG.dressCode;
+      document.getElementById("footer-meta").textContent =
+        `${INVITE_CONFIG.displayDate} · ${INVITE_CONFIG.venueName}, Mangalore`;
+
+      const toUtc = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const gcal = new URLSearchParams({
+        action: "TEMPLATE",
+        text: INVITE_CONFIG.calendarTitle,
+        dates: `${toUtc(INVITE_CONFIG.eventStartISO)}/${toUtc(INVITE_CONFIG.eventEndISO)}`,
+        details: INVITE_CONFIG.calendarDetails,
+        location: `${INVITE_CONFIG.venueName}, ${INVITE_CONFIG.venueAddress} (${INVITE_CONFIG.mapsUrl})`,
+      });
+      document.getElementById("btn-gcal").href =
+        `https://calendar.google.com/calendar/render?${gcal.toString()}`;
+      document.getElementById("btn-maps").href = INVITE_CONFIG.mapsUrl;
+
+      const shareUrl = window.location.href;
+      const shareHref = `https://wa.me/?text=${encodeURIComponent(`${INVITE_CONFIG.whatsappSharePrefix} ${shareUrl}`)}`;
+      document.getElementById("btn-whatsapp-share").href = shareHref;
+      document.getElementById("top-whatsapp-share").addEventListener("click", () => {
+        window.open(shareHref, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    /* =========================================================================
+       SCROLL-DRIVEN WATERCOLOR BACKGROUND CROSSFADE
+       ========================================================================= */
+    const bgLayers = [];
+    let activeBgIndex = 0;
+
+    function initBackgroundStage() {
+      const stage = document.getElementById("bg-stage");
+      const watercolorGradients = [
+        "radial-gradient(circle at 20% 20%, #d4eadc 0%, #f6f1e4 55%, #e8dec5 100%)",
+        "radial-gradient(circle at 80% 30%, #f2e2c4 0%, #e5ede3 55%, #f6f1e4 100%)",
+        "radial-gradient(circle at 30% 70%, #d6e4d6 0%, #f4eddb 52%, #e9d9be 100%)",
+        "radial-gradient(circle at 75% 65%, #e3e8dc 0%, #f6eed9 58%, #dfccb0 100%)",
+        "radial-gradient(circle at 50% 25%, #d6e6eb 0%, #f5efe0 60%, #e4d4b7 100%)",
+      ];
+
+      INVITE_CONFIG.bgImages.forEach((url, idx) => {
+        const layer = document.createElement("div");
+        layer.className = `bg-layer ${idx === 0 ? "is-active" : ""}`;
+        layer.style.backgroundImage = watercolorGradients[idx % watercolorGradients.length];
+
+        if (url) {
+          const probe = new Image();
+          probe.onload = () => {
+            layer.style.backgroundImage = `url("${url}")`;
+          };
+          probe.src = url;
+        }
+        stage.appendChild(layer);
+        bgLayers.push(layer);
+      });
+
+      const sectionIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.bgIndex || 0);
+              if (idx !== activeBgIndex) {
+                activeBgIndex = idx;
+                bgLayers.forEach((layer, i) => layer.classList.toggle("is-active", i === idx));
+              }
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -35% 0px", threshold: 0.05 }
+      );
+      document.querySelectorAll(".bg-trigger").forEach((sec) => sectionIo.observe(sec));
+    }
+
+    /* =========================================================================
+       DRIFTING JASMINE (MALLIGE) PETALS
+       ========================================================================= */
+    function initPetals() {
+      const canvas = document.getElementById("petals-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h;
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener("resize", resize);
+
+      const petals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 2.5 + Math.random() * 3.5,
+        vy: 0.35 + Math.random() * 0.45,
+        vx: (Math.random() - 0.5) * 0.35,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.015,
+        opacity: 0.35 + Math.random() * 0.4,
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        petals.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.angle) * 0.25;
+          p.angle += p.spin;
+          if (p.y > h + 10) {
+            p.y = -10;
+            p.x = Math.random() * w;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = `rgba(255, 253, 246, ${p.opacity})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* =========================================================================
+       SCROLL TEXT REVEAL
+       ========================================================================= */
+    function initTextReveal() {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("is-visible");
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".anim-text").forEach((el) => io.observe(el));
+    }
+
+    /* =========================================================================
+       AUDIO GATE (Calm Pentatonic Chime Fallback + Optional MP3)
+       ========================================================================= */
+    let audioCtx = null;
+    let isAudioOn = false;
+    let chimeTimer = null;
+    let mp3Player = null;
+
+    function playChimeLoop() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+      let step = 0;
+
+      const emit = () => {
+        if (!isAudioOn || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        step++;
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.02, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 3.7);
+      };
+
+      emit();
+      clearInterval(chimeTimer);
+      chimeTimer = setInterval(emit, 2400);
+    }
+
+    function setAudio(play) {
+      isAudioOn = play;
+      const wave = document.getElementById("wave-icon");
+      const label = document.getElementById("audio-label");
+
+      if (INVITE_CONFIG.customAudioUrl) {
+        if (!mp3Player) {
+          mp3Player = new Audio(INVITE_CONFIG.customAudioUrl);
+          mp3Player.loop = true;
+        }
+        if (play) mp3Player.play().catch(() => {});
+        else mp3Player.pause();
+      } else {
+        if (play) playChimeLoop();
+        else {
+          clearInterval(chimeTimer);
+          if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+        }
+      }
+
+      wave.classList.toggle("is-playing", play);
+      label.textContent = play ? "On" : "Off";
+    }
+
+    document.getElementById("open-invite-btn").addEventListener("click", () => {
+      document.getElementById("entry-gate").classList.add("is-open");
+      document.getElementById("top-controls").classList.remove("opacity-0", "pointer-events-none");
+      setAudio(true);
+    });
+
+    document.getElementById("audio-toggle").addEventListener("click", () => setAudio(!isAudioOn));
+
+    /* =========================================================================
+       GOLD FOIL SCRATCH CARD
+       ========================================================================= */
+    let dateRevealed = false;
+
+    function revealDate() {
+      dateRevealed = true;
+      document.getElementById("scratch-canvas").classList.add("revealed");
+      document.getElementById("reveal-date-btn").style.display = "none";
+    }
+
+    function initScratch() {
+      const container = document.getElementById("scratch-container");
+      const canvas = document.getElementById("scratch-canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = container.getBoundingClientRect();
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, "#b58d46");
+      grad.addColorStop(0.5, "#e6cf98");
+      grad.addColorStop(1, "#9c7838");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      ctx.fillStyle = "#233329";
+      ctx.font = "600 10.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("BRUSH GOLD FOIL TO REVEAL", rect.width / 2, rect.height / 2);
+
+      let active = false;
+      let strokes = 0;
+
+      const getXY = (e) => {
+        const b = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - b.left, y: cy - b.top };
+      };
+
+      const erase = (e) => {
+        if (!active || dateRevealed) return;
+        e.preventDefault();
+        const { x, y } = getXY(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        strokes++;
+        if (strokes % 10 === 0) {
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          const step = 16;
+          for (let i = 3; i < data.length; i += 4 * step) if (data[i] < 128) cleared++;
+          if (cleared / (data.length / (4 * step)) > 0.42) revealDate();
+        }
+      };
+
+      canvas.addEventListener("pointerdown", () => (active = true));
+      canvas.addEventListener("pointerup", () => (active = false));
+      canvas.addEventListener("pointerleave", () => (active = false));
+      canvas.addEventListener("pointermove", erase);
+      canvas.addEventListener("touchstart", () => (active = true), { passive: true });
+      canvas.addEventListener("touchend", () => (active = false));
+      canvas.addEventListener("touchmove", erase, { passive: false });
+
+      document.getElementById("reveal-date-btn").addEventListener("click", revealDate);
+    }
+
+    /* =========================================================================
+       COUNTDOWN, ICS DOWNLOAD & COPY LINK
+       ========================================================================= */
+    function initCountdown() {
+      const target = new Date(INVITE_CONFIG.eventStartISO).getTime();
+      const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+
+      const tick = () => {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cd-days").textContent = pad(diff / 86400000);
+        document.getElementById("cd-hours").textContent = pad((diff % 86400000) / 3600000);
+        document.getElementById("cd-mins").textContent = pad((diff % 3600000) / 60000);
+        document.getElementById("cd-secs").textContent = pad((diff % 60000) / 1000);
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "pointer-events-none");
+      setTimeout(() => t.classList.add("opacity-0", "pointer-events-none"), 2200);
+    }
+
+    document.getElementById("btn-copy-link").addEventListener("click", () => {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast("Invitation link copied");
+    });
+
+    document.getElementById("btn-ics").addEventListener("click", () => {
+      const toUtc = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        `DTSTART:${toUtc(INVITE_CONFIG.eventStartISO)}`,
+        `DTEND:${toUtc(INVITE_CONFIG.eventEndISO)}`,
+        `SUMMARY:${INVITE_CONFIG.calendarTitle}`,
+        `DESCRIPTION:${INVITE_CONFIG.calendarDetails}`,
+        `LOCATION:${INVITE_CONFIG.venueName}, ${INVITE_CONFIG.venueAddress}`,
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "prajwal-apeksha-engagement.ics";
+      a.click();
+      showToast("Calendar file downloaded");
+    });
+
+    /* INIT */
+    populateInvite();
+    initBackgroundStage();
+    initPetals();
+    initTextReveal();
+    initScratch();
+    initCountdown();
+  </script>
+</body>
+</html>
